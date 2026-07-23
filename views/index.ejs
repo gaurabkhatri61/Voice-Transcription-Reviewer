@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>VoiceReview — Transcription Reviewer</title>
+  <title>Shruti-Lekhan — Language Data Collection Platform</title>
   <meta name="description" content="Review and edit audio transcriptions side-by-side with the audio player." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -1023,8 +1023,8 @@
     <a href="/" class="header-brand">
       <div class="header-logo">🌐</div>
       <div class="header-brand-text">
-        <h1>VoiceReview</h1>
-        <span class="header-tagline">Language Data Collection Platform</span>
+        <h1>Shruti-Lekhan</h1>
+        <span class="header-tagline">Shruti (Listening) + Lekhan (Writing)</span>
       </div>
     </a>
 
@@ -1043,18 +1043,18 @@
             <% } %>
         </div>
 
-        <% if (user.role === 'admin') { %>
+        <% if (user.role==='admin' ) { %>
           <a href="/?tab=users" class="btn btn-header btn-sm">👥 Users &amp; Permissions</a>
           <a href="/?tab=upload" class="btn btn-header btn-sm">📤 Upload Dataset</a>
           <a href="/admin/export-csv" class="btn btn-header btn-sm">📥 Export CSV</a>
           <a href="/admin/export-zip" class="btn btn-header btn-sm">📦 Export Zip Package</a>
-        <% } %>
+          <% } %>
 
-                <a href="/logout" class="btn btn-header btn-sm"
-                  style="color:#fca5a5;border-color:rgba(239,68,68,0.2);">Logout</a>
-                <% } else { %>
-                  <span class="badge">Please Sign In</span>
-                  <% } %>
+            <a href="/logout" class="btn btn-header btn-sm"
+              style="color:#fca5a5;border-color:rgba(239,68,68,0.2);">Logout</a>
+            <% } else { %>
+              <span class="badge">Please Sign In</span>
+              <% } %>
     </div>
   </header>
 
@@ -1064,9 +1064,12 @@
       <div class="page-container">
         <div class="login-wrapper">
           <div class="login-hero">
-            <div class="hero-icon">🔐</div>
-            <h2>Welcome to VoiceReview</h2>
-            <p>Sign in to upload datasets or verify voice transcriptions.</p>
+            <div class="hero-icon">🎧</div>
+            <h2>Shruti-Lekhan</h2>
+            <p style="margin-top:6px;font-size:0.9rem;color:var(--text-secondary);">
+              <strong>Shruti (Listening) + Lekhan (Writing)</strong><br />
+              The workbench for transcribing and labeling speech.
+            </p>
           </div>
 
           <% if (error) { %>
@@ -1518,6 +1521,175 @@
                                             </div>
                                             <% } %>
 
+                                              <!-- AUDIO & SPEAKER METADATA CARD (Left Audio Panel) -->
+                                              <div
+                                                style="margin-top:20px;padding:16px;background:#F8FAFC;border:1px solid var(--border);border-radius:var(--radius-md);">
+                                                <div
+                                                  style="font-size:0.8rem;font-weight:700;color:var(--primary-dark);margin-bottom:12px;display:flex;align-items:center;gap:6px;">
+                                                  <span>📊 Audio &amp; Speaker Metadata</span>
+                                                </div>
+
+                                                <!-- 1. Audio Quality Metadata (Required) -->
+                                                <div
+                                                  style="margin-bottom:14px;padding-bottom:12px;border-bottom:1px dashed var(--border);">
+                                                  <span
+                                                    style="font-size:0.74rem;font-weight:700;color:var(--text-primary);display:block;margin-bottom:8px;">1.
+                                                    Audio Quality Metadata <span
+                                                      style="color:var(--red);">*</span></span>
+                                                  <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+                                                    <div class="field" style="margin:0;">
+                                                      <label style="font-size:0.72rem;">Background Noise</label>
+                                                      <select name="backgroundNoise" form="saveForm" class="input-text"
+                                                        style="padding:6px 8px;font-size:0.8rem;">
+                                                        <option value="" <%=!record || !record.backgroundNoise || record.status === 'pending' ? 'selected' : '' %>>-- Select --</option>
+                                                        <option value="None" <%=record && record.status !== 'pending' && record.backgroundNoise==='None' ? 'selected' : '' %>>None</option>
+                                                        <option value="Low" <%=record && record.status !== 'pending' && record.backgroundNoise==='Low' ? 'selected' : '' %>>Low</option>
+                                                        <option value="Medium" <%=record && record.status !== 'pending' && record.backgroundNoise==='Medium' ? 'selected' : '' %>>Medium</option>
+                                                        <option value="High" <%=record && record.status !== 'pending' && record.backgroundNoise==='High' ? 'selected' : '' %>>High</option>
+                                                      </select>
+                                                    </div>
+
+                                                    <div class="field" style="margin:0;">
+                                                      <label style="font-size:0.72rem;">Audio Complete</label>
+                                                      <select name="audioComplete" form="saveForm" class="input-text"
+                                                        style="padding:6px 8px;font-size:0.8rem;">
+                                                        <option value="" <%=!record || !record.audioComplete || record.status === 'pending' ? 'selected' : '' %>>-- Select --</option>
+                                                        <option value="Yes" <%=record && record.status !== 'pending' && record.audioComplete==='Yes' ? 'selected' : '' %>>Yes</option>
+                                                        <option value="No" <%=record && record.status !== 'pending' && record.audioComplete==='No' ? 'selected' : '' %>>No</option>
+                                                      </select>
+                                                    </div>
+
+                                                    <div class="field" style="margin:0;">
+                                                      <label style="font-size:0.72rem;">Silence at Beginning</label>
+                                                      <select name="silenceAtBeginning" form="saveForm"
+                                                        class="input-text" style="padding:6px 8px;font-size:0.8rem;">
+                                                        <option value="" <%=!record || !record.silenceAtBeginning || record.status === 'pending' ? 'selected' : '' %>>-- Select --</option>
+                                                        <option value="No" <%=record && record.status !== 'pending' && record.silenceAtBeginning==='No' ? 'selected' : '' %>>No</option>
+                                                        <option value="Yes" <%=record && record.status !== 'pending' && record.silenceAtBeginning==='Yes' ? 'selected' : '' %>>Yes</option>
+                                                      </select>
+                                                    </div>
+
+                                                    <div class="field" style="margin:0;">
+                                                      <label style="font-size:0.72rem;">Silence at End</label>
+                                                      <select name="silenceAtEnd" form="saveForm" class="input-text"
+                                                        style="padding:6px 8px;font-size:0.8rem;">
+                                                        <option value="" <%=!record || !record.silenceAtEnd || record.status === 'pending' ? 'selected' : '' %>>-- Select --</option>
+                                                        <option value="No" <%=record && record.status !== 'pending' && record.silenceAtEnd==='No' ? 'selected' : '' %>>No</option>
+                                                        <option value="Yes" <%=record && record.status !== 'pending' && record.silenceAtEnd==='Yes' ? 'selected' : '' %>>Yes</option>
+                                                      </select>
+                                                    </div>
+                                                  </div>
+                                                </div>
+
+                                                <!-- 2. Speech Characteristics (Recommended) -->
+                                                <div
+                                                  style="margin-bottom:14px;padding-bottom:12px;border-bottom:1px dashed var(--border);">
+                                                  <span
+                                                    style="font-size:0.74rem;font-weight:700;color:var(--text-primary);display:block;margin-bottom:8px;">2.
+                                                    Speech Characteristics</span>
+                                                  <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+                                                    <div class="field" style="margin:0;">
+                                                      <label style="font-size:0.72rem;">Speaking Rate</label>
+                                                      <select name="speakingRate" form="saveForm" class="input-text"
+                                                        style="padding:6px 8px;font-size:0.8rem;">
+                                                        <option value="" <%=!record || !record.speakingRate || record.status === 'pending' ? 'selected' : '' %>>-- Select --</option>
+                                                        <option value="Slow" <%=record && record.status !== 'pending' && record.speakingRate==='Slow' ? 'selected' : '' %>>Slow</option>
+                                                        <option value="Normal" <%=record && record.status !== 'pending' && record.speakingRate==='Normal' ? 'selected' : '' %>>Normal</option>
+                                                        <option value="Fast" <%=record && record.status !== 'pending' && record.speakingRate==='Fast' ? 'selected' : '' %>>Fast</option>
+                                                      </select>
+                                                    </div>
+
+                                                    <div class="field" style="margin:0;">
+                                                      <label style="font-size:0.72rem;">Emotion</label>
+                                                      <select name="emotion" form="saveForm" class="input-text"
+                                                        style="padding:6px 8px;font-size:0.8rem;">
+                                                        <option value="" <%=!record || !record.emotion || record.status === 'pending' ? 'selected' : '' %>>-- Select --</option>
+                                                        <option value="Neutral" <%=record && record.status !== 'pending' && record.emotion==='Neutral' ? 'selected' : '' %>>Neutral</option>
+                                                        <option value="Happy" <%=record && record.status !== 'pending' && record.emotion==='Happy' ? 'selected' : '' %>>Happy</option>
+                                                        <option value="Sad" <%=record && record.status !== 'pending' && record.emotion==='Sad' ? 'selected' : '' %>>Sad</option>
+                                                        <option value="Angry" <%=record && record.status !== 'pending' && record.emotion==='Angry' ? 'selected' : '' %>>Angry</option>
+                                                        <option value="Excited" <%=record && record.status !== 'pending' && record.emotion==='Excited' ? 'selected' : '' %>>Excited</option>
+                                                        <option value="Other" <%=record && record.status !== 'pending' && record.emotion==='Other' ? 'selected' : '' %>>Other</option>
+                                                      </select>
+                                                    </div>
+
+                                                    <div class="field" style="margin:0;">
+                                                      <label style="font-size:0.72rem;">Volume</label>
+                                                      <select name="volume" form="saveForm" class="input-text"
+                                                        style="padding:6px 8px;font-size:0.8rem;">
+                                                        <option value="" <%=!record || !record.volume || record.status === 'pending' ? 'selected' : '' %>>-- Select --</option>
+                                                        <option value="Low" <%=record && record.status !== 'pending' && record.volume==='Low' ? 'selected' : '' %>>Low</option>
+                                                        <option value="Normal" <%=record && record.status !== 'pending' && record.volume==='Normal' ? 'selected' : '' %>>Normal</option>
+                                                        <option value="Loud" <%=record && record.status !== 'pending' && record.volume==='Loud' ? 'selected' : '' %>>Loud</option>
+                                                      </select>
+                                                    </div>
+
+                                                    <div class="field" style="margin:0;">
+                                                      <label style="font-size:0.72rem;">Accent</label>
+                                                      <select name="accent" form="saveForm" class="input-text"
+                                                        style="padding:6px 8px;font-size:0.8rem;">
+                                                        <option value="" <%=!record || !record.accent || record.status === 'pending' ? 'selected' : '' %>>-- Select --</option>
+                                                        <option value="Nepali" <%=record && record.status !== 'pending' && record.accent==='Nepali' ? 'selected' : '' %>>Nepali</option>
+                                                        <option value="Regional" <%=record && record.status !== 'pending' && record.accent==='Regional' ? 'selected' : '' %>>Regional</option>
+                                                        <option value="Foreign" <%=record && record.status !== 'pending' && record.accent==='Foreign' ? 'selected' : '' %>>Foreign</option>
+                                                      </select>
+                                                    </div>
+                                                  </div>
+                                                </div>
+
+                                                <!-- 3. Speaker Metadata (If Available) -->
+                                                <div>
+                                                  <span
+                                                    style="font-size:0.74rem;font-weight:700;color:var(--text-primary);display:block;margin-bottom:8px;">3.
+                                                    Speaker Metadata</span>
+                                                  <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+
+                                                    <div class="field" style="margin:0;">
+                                                      <label style="font-size:0.72rem;">Gender</label>
+                                                      <select name="gender" form="saveForm" class="input-text"
+                                                        style="padding:6px 8px;font-size:0.8rem;">
+                                                        <option value="" <%=!record || !record.gender || record.status === 'pending' ? 'selected' : '' %>>-- Select --</option>
+                                                        <option value="Unknown" <%=record && record.status !== 'pending' && record.gender==='Unknown' ? 'selected' : '' %>>Unknown</option>
+                                                        <option value="Male" <%=record && record.status !== 'pending' && record.gender==='Male' ? 'selected' : '' %>>Male</option>
+                                                        <option value="Female" <%=record && record.status !== 'pending' && record.gender==='Female' ? 'selected' : '' %>>Female</option>
+                                                        <option value="Other" <%=record && record.status !== 'pending' && record.gender==='Other' ? 'selected' : '' %>>Other</option>
+                                                      </select>
+                                                    </div>
+
+                                                    <div class="field" style="margin:0;">
+                                                      <label style="font-size:0.72rem;">Approximate Age</label>
+                                                      <select name="approximateAge" form="saveForm" class="input-text"
+                                                        style="padding:6px 8px;font-size:0.8rem;">
+                                                        <option value="" <%=!record || !record.approximateAge || record.status === 'pending' ? 'selected' : '' %>>-- Select --</option>
+                                                        <option value="Adult" <%=record && record.status !== 'pending' && record.approximateAge==='Adult' ? 'selected' : '' %>>Adult</option>
+                                                        <option value="Child" <%=record && record.status !== 'pending' && record.approximateAge==='Child' ? 'selected' : '' %>>Child</option>
+                                                        <option value="Teen" <%=record && record.status !== 'pending' && record.approximateAge==='Teen' ? 'selected' : '' %>>Teen</option>
+                                                        <option value="Senior" <%=record && record.status !== 'pending' && record.approximateAge==='Senior' ? 'selected' : '' %>>Senior</option>
+                                                      </select>
+                                                    </div>
+
+                                                    <div class="field" style="margin:0;">
+                                                      <label style="font-size:0.72rem;">Native Language</label>
+                                                      <select name="nativeLanguage" form="saveForm" class="input-text"
+                                                        style="padding:6px 8px;font-size:0.8rem;">
+                                                        <option value="" <%=!record || !record.nativeLanguage || record.status === 'pending' ? 'selected' : '' %>>-- Select --</option>
+                                                        <option value="Nepali" <%=record && record.status !== 'pending' && record.nativeLanguage==='Nepali' ? 'selected' : '' %>>Nepali</option>
+                                                        <option value="Maithili" <%=record && record.status !== 'pending' && record.nativeLanguage==='Maithili' ? 'selected' : '' %>>Maithili</option>
+                                                        <option value="Tamang" <%=record && record.status !== 'pending' && record.nativeLanguage==='Tamang' ? 'selected' : '' %>>Tamang</option>
+                                                        <option value="Bhojpuri" <%=record && record.status !== 'pending' && record.nativeLanguage==='Bhojpuri' ? 'selected' : '' %>>Bhojpuri</option>
+                                                        <option value="Newari" <%=record && record.status !== 'pending' && record.nativeLanguage==='Newari' ? 'selected' : '' %>>Newari</option>
+                                                        <option value="Tharu" <%=record && record.status !== 'pending' && record.nativeLanguage==='Tharu' ? 'selected' : '' %>>Tharu</option>
+                                                        <option value="Gurung" <%=record && record.status !== 'pending' && record.nativeLanguage==='Gurung' ? 'selected' : '' %>>Gurung</option>
+                                                        <option value="Magar" <%=record && record.status !== 'pending' && record.nativeLanguage==='Magar' ? 'selected' : '' %>>Magar</option>
+                                                        <option value="Rai" <%=record && record.status !== 'pending' && record.nativeLanguage==='Rai' ? 'selected' : '' %>>Rai</option>
+                                                        <option value="Limbu" <%=record && record.status !== 'pending' && record.nativeLanguage==='Limbu' ? 'selected' : '' %>>Limbu</option>
+                                                        <option value="Other" <%=record && record.status !== 'pending' && record.nativeLanguage==='Other' ? 'selected' : '' %>>Other</option>
+                                                      </select>
+                                                    </div>
+                                                  </div>
+                                                </div>
+                                              </div>
+
                                               <div class="audio-shortcuts">
                                                 <div class="shortcuts-title">Keyboard Shortcuts</div>
                                                 <div class="shortcut-list">
@@ -1558,21 +1730,50 @@
                                 <div class="card-header">
                                   <div class="card-header-left">
                                     <div class="card-icon card-icon-green">📝</div>
-                                    <span class="card-title">Transcription Verification</span>
+                                    <span class="card-title">transcription</span>
                                   </div>
                                 </div>
                                 <div class="text-body">
                                   <form id="saveForm" action="/save" method="POST">
                                     <input type="hidden" name="idx" value="<%= idx %>" />
                                     <input type="hidden" id="actionField" name="action" value="save" />
+
+                                    <div style="margin-bottom:6px;">
+                                      <label for="transcriptionText"
+                                        style="font-size:0.78rem;font-weight:700;color:var(--text-secondary);">orthographic_transcription</label>
+                                    </div>
                                     <textarea id="transcriptionText" name="transcription" autofocus
-                                      placeholder="Review and correct transcription here…" <%=(typeof isQuotaReached
-                                      !=='undefined' && isQuotaReached) ? 'disabled' : '' %>
+                                      style="min-height:160px;"
+                                      placeholder="Review and correct orthographic transcription here…" <%=(typeof
+                                      isQuotaReached !=='undefined' && isQuotaReached) ? 'disabled' : '' %>
               ><%= record ? record.transcription : '' %></textarea>
                                     <div class="char-count">
                                       <span id="charNum">
                                         <%= record && record.transcription ? record.transcription.length : 0 %>
                                       </span> characters
+                                    </div>
+
+                                    <!-- Normalized Transcription Field -->
+                                    <div style="margin-top:20px;">
+                                      <div
+                                        style="margin-bottom:6px;display:flex;align-items:center;justify-content:space-between;">
+                                        <label for="normalizedText"
+                                          style="font-size:0.78rem;font-weight:700;color:var(--text-secondary);">normalized_transcription</label>
+                                        <button type="button" onclick="copyFromOrthographic()"
+                                          class="btn btn-save btn-sm" style="padding:3px 10px;font-size:0.75rem;">📋
+                                          Copy from above</button>
+                                      </div>
+                                      <textarea id="normalizedText" name="normalizedTranscription"
+                                        style="min-height:140px;" class="input-text"
+                                        placeholder="Enter expanded/normalized transcription (numbers expanded, abbreviations spelled out, etc.)…"
+                                        <%=(typeof isQuotaReached !=='undefined' && isQuotaReached) ? 'disabled' : ''
+                                        %>><%= record ? (record.normalizedTranscription || '') : '' %></textarea>
+                                      <div class="char-count">
+                                        <span id="normCharNum">
+                                          <%= record && record.normalizedTranscription ?
+                                            record.normalizedTranscription.length : 0 %>
+                                        </span> characters
+                                      </div>
                                     </div>
                                     <div class="action-bar">
                                       <% if (idx> minIdx) { %>
@@ -1710,6 +1911,9 @@
                 }
 
                 async function executeTrimAndSave() {
+                  if (!confirm("Are you sure you want to trim and overwrite the original file? This cannot be undone. Click on Preview Segment for listening the trimmed segment.")) {
+                    return;
+                  }
                   if (!audio) return;
                   const trimBtn = document.getElementById('trimSaveBtn');
                   const start = parseFloat(trimStart.value) || 0;
@@ -1781,22 +1985,82 @@
                   }
                 }
 
+                function copyFromOrthographic() {
+                  const srcTa = document.getElementById('transcriptionText');
+                  const targetTa = document.getElementById('normalizedText');
+                  const targetCounter = document.getElementById('normCharNum');
+                  if (srcTa && targetTa) {
+                    targetTa.value = srcTa.value;
+                    if (targetCounter) targetCounter.textContent = targetTa.value.length;
+                  }
+                }
+
                 const ta = document.getElementById('transcriptionText');
                 const charNum = document.getElementById('charNum');
                 if (ta && charNum) {
                   ta.addEventListener('input', () => { charNum.textContent = ta.value.length; });
                 }
+
+                const normTa = document.getElementById('normalizedText');
+                const normCharNum = document.getElementById('normCharNum');
+                if (normTa && normCharNum) {
+                  normTa.addEventListener('input', () => { normCharNum.textContent = normTa.value.length; });
+                }
+                const saveFormEl = document.getElementById('saveForm');
+                if (saveFormEl) {
+                  saveFormEl.addEventListener('submit', (e) => {
+                    const action = document.getElementById('actionField').value;
+                    if (action === 'verify') {
+                      const orthoVal = (document.getElementById('transcriptionText')?.value || '').trim();
+                      const normVal = (document.getElementById('normalizedText')?.value || '').trim();
+
+                      const missing = [];
+                      if (!orthoVal) missing.push('orthographic_transcription');
+                      if (!normVal) missing.push('normalized_transcription');
+
+                      const metadataSelects = document.querySelectorAll('[form="saveForm"]');
+                      let missingMeta = 0;
+                      metadataSelects.forEach(sel => {
+                        if (!sel.value || !sel.value.trim()) {
+                          missingMeta++;
+                          sel.style.borderColor = '#ef4444';
+                        } else {
+                          sel.style.borderColor = '';
+                        }
+                      });
+
+                      if (missingMeta > 0) {
+                        missing.push(`Audio & Speaker Metadata (${missingMeta} field${missingMeta > 1 ? 's' : ''} missing)`);
+                      }
+
+                      if (missing.length > 0) {
+                        e.preventDefault();
+                        alert('⚠️ Cannot mark as verified!\n\nThe following section(s) must be filled out:\n- ' + missing.join('\n- '));
+                        return false;
+                      }
+                    }
+                  });
+                }
+
                 document.addEventListener('keydown', (e) => {
-                  const inTextarea = document.activeElement === ta;
+                  const inTextarea = document.activeElement === ta || document.activeElement === normTa;
                   if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
                     e.preventDefault();
                     document.getElementById('actionField').value = 'verify';
-                    document.getElementById('saveForm').submit();
+                    if (saveFormEl && saveFormEl.requestSubmit) {
+                      saveFormEl.requestSubmit();
+                    } else if (saveFormEl) {
+                      saveFormEl.submit();
+                    }
                   }
                   if ((e.ctrlKey || e.metaKey) && e.key === 's') {
                     e.preventDefault();
                     document.getElementById('actionField').value = 'save';
-                    document.getElementById('saveForm').submit();
+                    if (saveFormEl && saveFormEl.requestSubmit) {
+                      saveFormEl.requestSubmit();
+                    } else if (saveFormEl) {
+                      saveFormEl.submit();
+                    }
                   }
                   if (e.altKey && e.key === 'ArrowLeft') {
                     const prev = document.getElementById('prevBtn');
@@ -1817,7 +2081,7 @@
   </main>
 
   <footer class="footer-strip">
-    <span>VoiceReview — Role-Based Transcription Platform</span>
+    <span>Shruti-Lekhan — Shruti (Listening) + Lekhan (Writing) | Speech Workbench</span>
     <% if (user) { %>
       <span>Logged in as <strong>
           <%= user.username %>
@@ -1840,7 +2104,7 @@
           }
         });
       }
-      labelUpdater('csvFile', 'csvLabel', '<strong>Click to choose</strong> or drag &amp; drop<br/><span>Columns: <code>voice</code>, <code>transcription</code></span>');
+      labelUpdater('csvFile', 'csvLabel', '<strong>Click to choose</strong> or drag &amp; drop<br/><span>Columns: <code>voice</code>, <code>orthographic_transcription</code>, <code>normalized_transcription</code></span>');
       labelUpdater('audioFiles', 'audioLabel', '<strong>Click to choose</strong> or drag &amp; drop<br/><span>.wav .mp3 .ogg .m4a .flac — or a single .zip</span>');
       document.getElementById('uploadForm').addEventListener('submit', function () {
         const btn = document.getElementById('uploadBtn');

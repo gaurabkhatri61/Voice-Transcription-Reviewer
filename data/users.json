@@ -9,5 +9,16 @@
     "quota": 0,
     "startIndex": 0,
     "canTrim": true
+  },
+  {
+    "id": "usr_1784830670729",
+    "username": "gaurab",
+    "salt": "9981f079336f300d913790108fa5e6a8",
+    "hash": "ddce9006e43b1b1393ad75d4259641301f9eb91ae43850b097aa720ba689137fae328b7c513d7b4fdff24e9a37230677ee5f58524d8ba1d981305c39f717d6e5",
+    "role": "verifier",
+    "quota": 10,
+    "startIndex": 0,
+    "canTrim": true,
+    "createdAt": "2026-07-23T18:17:50.729Z"
   }
 ]

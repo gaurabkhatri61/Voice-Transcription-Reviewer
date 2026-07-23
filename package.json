@@ -1,7 +1,7 @@
 {
-  "name": "voice-transcription-reviewer",
+  "name": "shruti-lekhan",
   "version": "1.0.0",
-  "description": "Web app for reviewing and editing voice transcriptions",
+  "description": "Shruti (Listening) + Lekhan (Writing). The workbench for transcribing and labeling speech.",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",

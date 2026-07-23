@@ -1,6 +1,6 @@
-# Voice Transcription Reviewer
+# Shruti-Lekhan
 
-A minimal Node.js + Express + EJS web app for reviewing and editing voice transcriptions.
+Shruti (Listening) + Lekhan (Writing). The workbench for transcribing and labeling speech.
 
 ## Quick Start
 

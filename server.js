@@ -99,7 +99,26 @@ function loadRecords() {
   if (!fs.existsSync(recordsFilePath)) return [];
   try {
     const raw = fs.readFileSync(recordsFilePath, 'utf-8');
-    return JSON.parse(raw);
+    const recs = JSON.parse(raw);
+    return recs.map(r => {
+      if (r.status === 'pending') {
+        return {
+          ...r,
+          backgroundNoise: '',
+          audioComplete: '',
+          silenceAtBeginning: '',
+          silenceAtEnd: '',
+          speakingRate: '',
+          emotion: '',
+          volume: '',
+          accent: '',
+          gender: '',
+          approximateAge: '',
+          nativeLanguage: ''
+        };
+      }
+      return r;
+    });
   } catch (e) {
     return [];
   }
@@ -215,13 +234,26 @@ function parseCSV(filePath) {
       .pipe(csvParser())
       .on('data', (row) => {
         const voice = row.voice || row.Voice || '';
-        const transcription = row.transcription || row.Transcription || '';
+        const transcription = row.orthographic_transcription || row.orthographicTranscription || row.transcription || row.Transcription || '';
+        const normalizedTranscription = row.normalized_transcription || row.normalizedTranscription || row.Normalized_Transcription || '';
         const status = row.status || row.Status || 'pending';
         const verifiedBy = row.verified_by || row.verifiedBy || null;
         rows.push({
           id: idCounter++,
           voice: voice.trim(),
           transcription: transcription.trim(),
+          normalizedTranscription: normalizedTranscription.trim(),
+          backgroundNoise: row.background_noise || row.backgroundNoise || '',
+          audioComplete: row.audio_complete || row.audioComplete || '',
+          silenceAtBeginning: row.silence_at_beginning || row.silenceAtBeginning || '',
+          silenceAtEnd: row.silence_at_end || row.silenceAtEnd || '',
+          speakingRate: row.speaking_rate || row.speakingRate || '',
+          emotion: row.emotion || row.Emotion || '',
+          volume: row.volume || row.Volume || '',
+          accent: row.accent || row.Accent || '',
+          gender: row.gender || row.Gender || '',
+          approximateAge: row.approximate_age || row.approximateAge || '',
+          nativeLanguage: row.native_language || row.nativeLanguage || '',
           status: status.trim() || 'pending',
           verifiedBy: verifiedBy ? verifiedBy.trim() : null,
           updatedAt: row.updated_at || null
@@ -238,7 +270,19 @@ async function writeCSV(filePath, data) {
     path: filePath,
     header: [
       { id: 'voice', title: 'voice' },
-      { id: 'transcription', title: 'transcription' },
+      { id: 'transcription', title: 'orthographic_transcription' },
+      { id: 'normalizedTranscription', title: 'normalized_transcription' },
+      { id: 'backgroundNoise', title: 'background_noise' },
+      { id: 'audioComplete', title: 'audio_complete' },
+      { id: 'silenceAtBeginning', title: 'silence_at_beginning' },
+      { id: 'silenceAtEnd', title: 'silence_at_end' },
+      { id: 'speakingRate', title: 'speaking_rate' },
+      { id: 'emotion', title: 'emotion' },
+      { id: 'volume', title: 'volume' },
+      { id: 'accent', title: 'accent' },
+      { id: 'gender', title: 'gender' },
+      { id: 'approximateAge', title: 'approximate_age' },
+      { id: 'nativeLanguage', title: 'native_language' },
       { id: 'status', title: 'status' },
       { id: 'verifiedBy', title: 'verified_by' },
       { id: 'updatedAt', title: 'updated_at' },
@@ -686,6 +730,7 @@ app.post('/trim-audio', requireAuth, (req, res) => {
 app.post('/save', requireAuth, express.urlencoded({ extended: true }), async (req, res) => {
   const idx = parseInt(req.body.idx, 10);
   const transcription = req.body.transcription ?? '';
+  const normalizedTranscription = req.body.normalizedTranscription ?? '';
   const action = req.body.action || 'save'; // 'verify' or 'save'
 
   if (isNaN(idx) || idx < 0 || idx >= records.length) {
@@ -720,10 +765,25 @@ app.post('/save', requireAuth, express.urlencoded({ extended: true }), async (re
   }
 
   records[idx].transcription = transcription;
+  records[idx].normalizedTranscription = normalizedTranscription;
+  records[idx].backgroundNoise = req.body.backgroundNoise || '';
+  records[idx].audioComplete = req.body.audioComplete || '';
+  records[idx].silenceAtBeginning = req.body.silenceAtBeginning || '';
+  records[idx].silenceAtEnd = req.body.silenceAtEnd || '';
+  records[idx].speakingRate = req.body.speakingRate || '';
+  records[idx].emotion = req.body.emotion || '';
+  records[idx].volume = req.body.volume || '';
+  records[idx].accent = req.body.accent || '';
+  records[idx].gender = req.body.gender || '';
+  records[idx].approximateAge = req.body.approximateAge || '';
+  records[idx].nativeLanguage = req.body.nativeLanguage || '';
   records[idx].verifiedBy = currentUser.username;
   records[idx].updatedAt = new Date().toISOString();
 
   if (action === 'verify') {
+    if (!transcription.trim() || !normalizedTranscription.trim()) {
+      return res.redirect(`/?idx=${idx}&error=Both orthographic and normalized transcriptions must be filled before marking as verified.`);
+    }
     records[idx].status = 'verified';
   } else if (action === 'save') {
     records[idx].status = 'edited';
@@ -754,5 +814,5 @@ app.post('/reset', requireAuth, requireAdmin, (req, res) => {
 
 // ── Start ──────────────────────────────────────────────────
 app.listen(PORT, () => {
-  console.log(`✅  Voice Transcription Reviewer running at http://localhost:${PORT}`);
+  console.log(`✅  Shruti-Lekhan running at http://localhost:${PORT}`);
 });
