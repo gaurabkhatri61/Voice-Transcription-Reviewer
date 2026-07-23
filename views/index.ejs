@@ -1766,8 +1766,7 @@
 
                     const resJson = await saveRes.json();
                     if (resJson.success) {
-                      alert('✅ Audio trimmed and saved directly into original file "<%= record ? record.voice : "" %>"!');
-                      location.reload();
+                      window.location.href = `/?idx=<%= idx %>&success=` + encodeURIComponent(`Audio "${resJson.voice || ''}" trimmed successfully!`);
                     } else {
                       alert('⚠️ Trimming error: ' + (resJson.error || 'Failed to save trimmed audio'));
                     }
