@@ -1043,13 +1043,12 @@
             <% } %>
         </div>
 
-        <% if (user.role==='admin' ) { %>
-          <a href="/?tab=users" class="btn btn-header btn-sm">👥 Manage Users &amp; Permissions</a>
+        <% if (user.role === 'admin') { %>
+          <a href="/?tab=users" class="btn btn-header btn-sm">👥 Users &amp; Permissions</a>
           <a href="/?tab=upload" class="btn btn-header btn-sm">📤 Upload Dataset</a>
-          <% if (mode==='review' ) { %>
-            <a href="/admin/export-csv" class="btn btn-header btn-sm">📥 Export CSV</a>
-            <% } %>
-              <% } %>
+          <a href="/admin/export-csv" class="btn btn-header btn-sm">📥 Export CSV</a>
+          <a href="/admin/export-zip" class="btn btn-header btn-sm">📦 Export Zip Package</a>
+        <% } %>
 
                 <a href="/logout" class="btn btn-header btn-sm"
                   style="color:#fca5a5;border-color:rgba(239,68,68,0.2);">Logout</a>

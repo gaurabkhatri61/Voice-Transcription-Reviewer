@@ -423,6 +423,34 @@ app.get('/admin/export-csv', requireAuth, requireAdmin, async (req, res) => {
   res.download(exportPath, 'verified_transcriptions.csv');
 });
 
+// GET /admin/export-zip — Download full dataset (CSV + Audio)
+app.get('/admin/export-zip', requireAuth, requireAdmin, async (req, res) => {
+  if (records.length === 0) {
+    return res.redirect('/?error=No records to export');
+  }
+  try {
+    const csvPath = path.join(uploadsDir, 'mapping.csv');
+    await writeCSV(csvPath, records);
+
+    const zip = new AdmZip();
+    const files = fs.readdirSync(uploadsDir);
+    for (const file of files) {
+      const filePath = path.join(uploadsDir, file);
+      if (fs.statSync(filePath).isFile()) {
+        zip.addLocalFile(filePath);
+      }
+    }
+
+    const zipBuffer = zip.toBuffer();
+    res.set('Content-Type', 'application/zip');
+    res.set('Content-Disposition', 'attachment; filename=voice_dataset_export.zip');
+    res.send(zipBuffer);
+  } catch (err) {
+    console.error('ZIP export error:', err);
+    res.redirect('/?error=Failed to generate ZIP dataset export');
+  }
+});
+
 // ── Main App Routes ────────────────────────────────────────
 
 // GET / — main page
