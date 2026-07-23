@@ -1,0 +1,13 @@
+[
+  {
+    "id": "usr_admin",
+    "username": "admin",
+    "salt": "57eb3fda3a29552a4597bcba7f7fea0f",
+    "hash": "f7d8f12550c2d633dcb1004d6840426b1bb97dc282b703bb30f9106e5be3463c602c9036dd0ca013b581a9b4e0505e442f0824b94825838ee3e22432d0924cf6",
+    "role": "admin",
+    "createdAt": "2026-07-23T15:16:43.413Z",
+    "quota": 0,
+    "startIndex": 0,
+    "canTrim": true
+  }
+]
