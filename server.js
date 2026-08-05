@@ -111,10 +111,7 @@ function loadRecords() {
           speakingRate: '',
           emotion: '',
           volume: '',
-          accent: '',
-          gender: '',
-          approximateAge: '',
-          nativeLanguage: ''
+          accent: ''
         };
       }
       return r;
@@ -251,9 +248,6 @@ function parseCSV(filePath) {
           emotion: row.emotion || row.Emotion || '',
           volume: row.volume || row.Volume || '',
           accent: row.accent || row.Accent || '',
-          gender: row.gender || row.Gender || '',
-          approximateAge: row.approximate_age || row.approximateAge || '',
-          nativeLanguage: row.native_language || row.nativeLanguage || '',
           status: status.trim() || 'pending',
           verifiedBy: verifiedBy ? verifiedBy.trim() : null,
           updatedAt: row.updated_at || null
@@ -280,9 +274,6 @@ async function writeCSV(filePath, data) {
       { id: 'emotion', title: 'emotion' },
       { id: 'volume', title: 'volume' },
       { id: 'accent', title: 'accent' },
-      { id: 'gender', title: 'gender' },
-      { id: 'approximateAge', title: 'approximate_age' },
-      { id: 'nativeLanguage', title: 'native_language' },
       { id: 'status', title: 'status' },
       { id: 'verifiedBy', title: 'verified_by' },
       { id: 'updatedAt', title: 'updated_at' },
@@ -774,9 +765,6 @@ app.post('/save', requireAuth, express.urlencoded({ extended: true }), async (re
   records[idx].emotion = req.body.emotion || '';
   records[idx].volume = req.body.volume || '';
   records[idx].accent = req.body.accent || '';
-  records[idx].gender = req.body.gender || '';
-  records[idx].approximateAge = req.body.approximateAge || '';
-  records[idx].nativeLanguage = req.body.nativeLanguage || '';
   records[idx].verifiedBy = currentUser.username;
   records[idx].updatedAt = new Date().toISOString();
 

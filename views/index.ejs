@@ -1521,12 +1521,12 @@
                                             </div>
                                             <% } %>
 
-                                              <!-- AUDIO & SPEAKER METADATA CARD (Left Audio Panel) -->
+                                              <!-- AUDIO METADATA CARD (Left Audio Panel) -->
                                               <div
                                                 style="margin-top:20px;padding:16px;background:#F8FAFC;border:1px solid var(--border);border-radius:var(--radius-md);">
                                                 <div
                                                   style="font-size:0.8rem;font-weight:700;color:var(--primary-dark);margin-bottom:12px;display:flex;align-items:center;gap:6px;">
-                                                  <span>📊 Audio &amp; Speaker Metadata</span>
+                                                  <span>📊 Audio Metadata</span>
                                                 </div>
 
                                                 <!-- 1. Audio Quality Metadata (Required) -->
@@ -1582,8 +1582,7 @@
                                                 </div>
 
                                                 <!-- 2. Speech Characteristics (Recommended) -->
-                                                <div
-                                                  style="margin-bottom:14px;padding-bottom:12px;border-bottom:1px dashed var(--border);">
+                                                <div>
                                                   <span
                                                     style="font-size:0.74rem;font-weight:700;color:var(--text-primary);display:block;margin-bottom:8px;">2.
                                                     Speech Characteristics</span>
@@ -1632,58 +1631,6 @@
                                                         <option value="Nepali" <%=record && record.status !== 'pending' && record.accent==='Nepali' ? 'selected' : '' %>>Nepali</option>
                                                         <option value="Regional" <%=record && record.status !== 'pending' && record.accent==='Regional' ? 'selected' : '' %>>Regional</option>
                                                         <option value="Foreign" <%=record && record.status !== 'pending' && record.accent==='Foreign' ? 'selected' : '' %>>Foreign</option>
-                                                      </select>
-                                                    </div>
-                                                  </div>
-                                                </div>
-
-                                                <!-- 3. Speaker Metadata (If Available) -->
-                                                <div>
-                                                  <span
-                                                    style="font-size:0.74rem;font-weight:700;color:var(--text-primary);display:block;margin-bottom:8px;">3.
-                                                    Speaker Metadata</span>
-                                                  <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
-
-                                                    <div class="field" style="margin:0;">
-                                                      <label style="font-size:0.72rem;">Gender</label>
-                                                      <select name="gender" form="saveForm" class="input-text"
-                                                        style="padding:6px 8px;font-size:0.8rem;">
-                                                        <option value="" <%=!record || !record.gender || record.status === 'pending' ? 'selected' : '' %>>-- Select --</option>
-                                                        <option value="Unknown" <%=record && record.status !== 'pending' && record.gender==='Unknown' ? 'selected' : '' %>>Unknown</option>
-                                                        <option value="Male" <%=record && record.status !== 'pending' && record.gender==='Male' ? 'selected' : '' %>>Male</option>
-                                                        <option value="Female" <%=record && record.status !== 'pending' && record.gender==='Female' ? 'selected' : '' %>>Female</option>
-                                                        <option value="Other" <%=record && record.status !== 'pending' && record.gender==='Other' ? 'selected' : '' %>>Other</option>
-                                                      </select>
-                                                    </div>
-
-                                                    <div class="field" style="margin:0;">
-                                                      <label style="font-size:0.72rem;">Approximate Age</label>
-                                                      <select name="approximateAge" form="saveForm" class="input-text"
-                                                        style="padding:6px 8px;font-size:0.8rem;">
-                                                        <option value="" <%=!record || !record.approximateAge || record.status === 'pending' ? 'selected' : '' %>>-- Select --</option>
-                                                        <option value="Adult" <%=record && record.status !== 'pending' && record.approximateAge==='Adult' ? 'selected' : '' %>>Adult</option>
-                                                        <option value="Child" <%=record && record.status !== 'pending' && record.approximateAge==='Child' ? 'selected' : '' %>>Child</option>
-                                                        <option value="Teen" <%=record && record.status !== 'pending' && record.approximateAge==='Teen' ? 'selected' : '' %>>Teen</option>
-                                                        <option value="Senior" <%=record && record.status !== 'pending' && record.approximateAge==='Senior' ? 'selected' : '' %>>Senior</option>
-                                                      </select>
-                                                    </div>
-
-                                                    <div class="field" style="margin:0;">
-                                                      <label style="font-size:0.72rem;">Native Language</label>
-                                                      <select name="nativeLanguage" form="saveForm" class="input-text"
-                                                        style="padding:6px 8px;font-size:0.8rem;">
-                                                        <option value="" <%=!record || !record.nativeLanguage || record.status === 'pending' ? 'selected' : '' %>>-- Select --</option>
-                                                        <option value="Nepali" <%=record && record.status !== 'pending' && record.nativeLanguage==='Nepali' ? 'selected' : '' %>>Nepali</option>
-                                                        <option value="Maithili" <%=record && record.status !== 'pending' && record.nativeLanguage==='Maithili' ? 'selected' : '' %>>Maithili</option>
-                                                        <option value="Tamang" <%=record && record.status !== 'pending' && record.nativeLanguage==='Tamang' ? 'selected' : '' %>>Tamang</option>
-                                                        <option value="Bhojpuri" <%=record && record.status !== 'pending' && record.nativeLanguage==='Bhojpuri' ? 'selected' : '' %>>Bhojpuri</option>
-                                                        <option value="Newari" <%=record && record.status !== 'pending' && record.nativeLanguage==='Newari' ? 'selected' : '' %>>Newari</option>
-                                                        <option value="Tharu" <%=record && record.status !== 'pending' && record.nativeLanguage==='Tharu' ? 'selected' : '' %>>Tharu</option>
-                                                        <option value="Gurung" <%=record && record.status !== 'pending' && record.nativeLanguage==='Gurung' ? 'selected' : '' %>>Gurung</option>
-                                                        <option value="Magar" <%=record && record.status !== 'pending' && record.nativeLanguage==='Magar' ? 'selected' : '' %>>Magar</option>
-                                                        <option value="Rai" <%=record && record.status !== 'pending' && record.nativeLanguage==='Rai' ? 'selected' : '' %>>Rai</option>
-                                                        <option value="Limbu" <%=record && record.status !== 'pending' && record.nativeLanguage==='Limbu' ? 'selected' : '' %>>Limbu</option>
-                                                        <option value="Other" <%=record && record.status !== 'pending' && record.nativeLanguage==='Other' ? 'selected' : '' %>>Other</option>
                                                       </select>
                                                     </div>
                                                   </div>
@@ -2030,7 +1977,7 @@
                       });
 
                       if (missingMeta > 0) {
-                        missing.push(`Audio & Speaker Metadata (${missingMeta} field${missingMeta > 1 ? 's' : ''} missing)`);
+                        missing.push(`Audio Metadata (${missingMeta} field${missingMeta > 1 ? 's' : ''} missing)`);
                       }
 
                       if (missing.length > 0) {
